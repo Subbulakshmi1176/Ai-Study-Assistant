@@ -1,0 +1,36 @@
+# ============================
+# FRONTEND (React/Vite)
+# ============================
+node_modules/
+dist/
+.vite/
+.vscode/
+.env
+.env.local
+.DS_Store
+
+# ============================
+# BACKEND (Flask/Python)
+# ============================
+venv/
+__pycache__/
+*.pyc
+instance/
+uploads/
+.env
+.env.*
+*.db
+*.sqlite3
+
+# ============================
+# SYSTEM FILES
+# ============================
+Thumbs.db
+.idea/
+*.log
+
+# ============================
+# BUILD FILES
+# ============================
+*.egg-info/
+*.egg
