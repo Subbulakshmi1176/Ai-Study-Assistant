@@ -6,6 +6,9 @@ export default function App() {
   const [status, setStatus] = useState("");
   const [result, setResult] = useState(null);
 
+  // ✅ Load backend URL from .env
+  const API = import.meta.env.VITE_BACKEND_URL;
+
   async function sendAudio(f) {
     setStatus("Uploading...");
 
@@ -13,7 +16,7 @@ export default function App() {
     fd.append("audio", f);
 
     try {
-      const res = await fetch("http://localhost:5000/analyze", {
+      const res = await fetch(`${API}/analyze`, {
         method: "POST",
         body: fd,
       });
@@ -74,8 +77,7 @@ export default function App() {
           }}
         >
           <h3>
-            Detected Emotion: <span>{result.emotion}</span>  
-            {"  "}
+            Detected Emotion: <span>{result.emotion}</span>{" "}
             <small>({result.confidence})</small>
           </h3>
 
